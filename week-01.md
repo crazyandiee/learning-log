@@ -142,3 +142,85 @@ LIMIT num_limit OFFSET num_offset;
 #### Summary
 
 `DISTINCT` deduplicates returned rows, `ORDER BY` sorts them in `ASC` or `DESC` order, and `LIMIT` with `OFFSET` restricts the result set to a specific window or page after filtering and sorting.
+
+
+
+
+---
+
+## SQL Bolt Part 2 (Lessons 5-8)
+
+### Lesson 5: SQL Review: Simple SELECT queries
+
+#### Full Single-Table Query Template
+
+Combines every clause from Lessons 1-4 in standard order:
+
+```sql
+SELECT column, another_column, ...
+FROM mytable
+WHERE condition(s)
+ORDER BY column ASC/DESC
+LIMIT num_limit OFFSET num_offset;
+```
+
+#### Dataset and Geospatial Reference (`North_american_cities`)
+
+- **Schema:** `City`, `Country`, `Population`, `Latitude`, `Longitude`
+- **Coordinate convention:** Positive latitude = northern hemisphere. Negative longitude = western hemisphere. So all cities in this North American table have positive `Latitude` and negative `Longitude`.
+  - North to South: `ORDER BY Latitude DESC` (higher latitude = further north)
+  - West to East: `ORDER BY Longitude ASC` (more negative longitude = further west)
+
+#### Reference Solutions (Review 1 Tasks)
+
+**1. List all the Canadian cities and their populations**
+
+```sql
+SELECT City, Population
+FROM North_american_cities
+WHERE Country = "Canada";
+```
+
+**2. Order all the cities in the United States by their latitude from north to south**
+
+```sql
+SELECT City, Latitude
+FROM North_american_cities
+WHERE Country = "United States"
+ORDER BY Latitude DESC;
+```
+
+**3. List all the cities west of Chicago, ordered from west to east**
+
+Chicago's longitude in the table is `-87.629798`, so west of Chicago means `< -87.629798`.
+
+```sql
+SELECT City, Longitude
+FROM North_american_cities
+WHERE Longitude < -87.629798
+ORDER BY Longitude ASC;
+```
+
+**4. List the two largest cities in Mexico (by population)**
+
+```sql
+SELECT City, Population
+FROM North_american_cities
+WHERE Country = "Mexico"
+ORDER BY Population DESC
+LIMIT 2;
+```
+
+**5. List the third and fourth largest cities (by population) in the United States and their population**
+
+```sql
+SELECT City, Population
+FROM North_american_cities
+WHERE Country = "United States"
+ORDER BY Population DESC
+LIMIT 2 OFFSET 2;
+```
+
+#### Summary
+
+Review 1 consolidates single-table querying, combining `WHERE` filters, directional sorting on numeric/coordinate columns (`ORDER BY`), and pagination (`LIMIT` + `OFFSET`), before moving to multi-table `JOIN`s in Lesson 6.
