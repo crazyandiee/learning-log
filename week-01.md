@@ -224,3 +224,35 @@ LIMIT 2 OFFSET 2;
 #### Summary
 
 Review 1 consolidates single-table querying, combining `WHERE` filters, directional sorting on numeric/coordinate columns (`ORDER BY`), and pagination (`LIMIT` + `OFFSET`), before moving to multi-table `JOIN`s in Lesson 6.
+
+
+---
+
+### Lesson 6: Multi-table queries with JOINs
+
+#### Database Normalization
+
+- **Purpose:** Splits entity data across separate, non-overlapping tables to cut down on duplicate data and let different parts of the data grow independently (such as engine types evolving separately from car models).
+- **Trade-off:** Queries require combining data from multiple tables, which adds complexity and can create performance overhead across large datasets.
+
+#### Keys and `INNER JOIN`
+
+- **Primary keys:** Uniquely identify each entity record across the database. Commonly an auto-incrementing integer for storage efficiency, though unique strings or hashes also work.
+- **How `INNER JOIN` works:** Matches rows between two tables where the join condition (`ON`) evaluates to equal keys, producing combined rows before filtering (`WHERE`), sorting (`ORDER BY`), and paging (`LIMIT`/`OFFSET`) are applied.
+- **Naming convention:** `JOIN` and `INNER JOIN` behave identically, but writing `INNER JOIN` explicitly makes queries clearer once outer/other join types are introduced.
+
+#### Syntax
+
+```sql
+SELECT column, another_table_column, ...
+FROM mytable
+INNER JOIN another_table
+    ON mytable.id = another_table.id
+WHERE condition(s)
+ORDER BY column, ... ASC/DESC
+LIMIT num_limit OFFSET num_offset;
+```
+
+#### Summary
+
+Normalization organizes related data into separate tables linked by unique keys, and `INNER JOIN` reconnects matching rows across tables using an `ON` condition before standard query clauses filter and shape the final output.
